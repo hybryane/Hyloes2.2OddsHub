@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OddsHub | Football Odds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">O</span><span>odds<span class="green">hub</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active"><span>▦</span> Football odds</button>
+    <button class="nav" id="leaguesNav"><span>♧</span> Competitions</button>
+    <div class="side-label space">DISCOVER</div>
+    <div class="league-list"><span class="flag">🏴</span> Premier League</div>
+    <div class="league-list"><span class="flag">🇪🇸</span> La Liga</div>
+    <div class="league-list"><span class="flag">🇮🇹</span> Serie A</div>
+    <div class="league-list"><span class="flag">🇩🇪</span> Bundesliga</div>
+    <div class="league-list"><span class="flag">🇫🇷</span> Ligue 1</div>
+    <div class="sidebar-bottom"><div class="api-indicator"><i></i><span id="connectionText">Checking API connection</span></div><small>POWERED BY OPTICODDS</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Sports <b>/</b> <strong>Football</strong></div><div class="top-actions"><span class="live-pill"><i></i> LIVE DATA</span><button class="icon-btn" id="refreshBtn" title="Refresh">↻</button><div class="avatar">OH</div></div></header>
+    <section class="welcome"><div><div class="eyebrow">THE ODDS, AT A GLANCE</div><h1>Football <span>odds centre.</span></h1><p>Compare markets, track prices and find the best available odds.</p></div><div class="date-chip" id="todayDate">TODAY</div></section>
+    <section class="stats">
+      <div class="stat-card"><span>AVAILABLE FIXTURES</span><strong id="fixtureCount">—</strong><small>Across selected competitions</small></div>
+      <div class="stat-card"><span>SPORTSBOOKS</span><strong id="bookmakerCount">—</strong><small>From your OpticOdds feed</small></div>
+      <div class="stat-card"><span>MARKETS</span><strong id="marketCount">6</strong><small>Selected football markets</small></div>
+    </section>
+    <section class="toolbar">
+      <div class="tabs"><button class="tab active" data-filter="all">All matches</button><button class="tab" data-filter="live">Live</button><button class="tab" data-filter="upcoming">Upcoming</button></div>
+      <div class="filters"><label class="search">⌕ <input id="searchInput" placeholder="Search teams or leagues"></label><select id="leagueFilter"><option value="">All competitions</option></select></div>
+    </section>
+    <section class="market-strip"><div><span class="strip-title">ODDS MARKETS</span><span class="strip-sub">Choose a market to compare</span></div><div class="market-buttons" id="marketButtons">
+      <button class="market active" data-market="1X2">1X2</button><button class="market" data-market="Over/Under">Over / Under</button><button class="market" data-market="BTTS">BTTS</button><button class="market" data-market="Correct Score">Correct score</button><button class="market" data-market="Double Chance">Double chance</button><button class="market" data-market="Half Time / Full Time">HT / FT</button>
+    </div></section>
+    <div class="section-heading"><div><h2>Match listings</h2><p id="resultSummary">Loading fixtures from OpticOdds…</p></div><span class="updated" id="updatedAt">UPDATING</span></div>
+    <div id="errorBanner" class="error-banner hidden"></div>
+    <div id="matches" class="matches"><div class="loading"><div class="spinner"></div>Connecting to OpticOdds…</div></div>
+    <footer>OddsHub <span>•</span> Odds are provided by OpticOdds and may change. Always check the bookmaker before placing a bet.</footer>
+  </main>
+</div>
+<script src="/static/app.js?v=7"></script>
+</body></html>
